@@ -1,5 +1,5 @@
 // Sin conexión: red primero y, si falla, la copia guardada.
-const CACHE = 'shakuhachi-v2';
+const CACHE = 'shakuhachi-v3';
 const PAGINAS = ['inicio', 'construir', 'bambu', 'pvc', 'madera', 'herramientas', 'tocar', 'digitaciones', 'tecnicas', 'repertorio', 'historia', 'afinador', 'plantillas', 'fuentes'];
 const JS = ['app', 'widgets', 'audio', 'pitch', 'dibujos', 'dibujos/lienzo', 'dibujos/iconos', 'dibujos/bambu', 'dibujos/pvc_madera', 'dibujos/plantillas', 'dibujos/tocar', 'datos/notas', 'datos/piezas', 'datos/medidas', 'datos/herramientas'];
 const FICHEROS = ['./', 'index.html', 'css/estilo.css', 'manifest.webmanifest', 'img/icono.svg', 'img/flauta_frente.png', 'img/flauta_dorso.png', 'img/utaguchi.png',
