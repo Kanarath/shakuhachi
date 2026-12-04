@@ -221,10 +221,10 @@ def render(nombre, ancho, alto, escala, foco, direccion):
 
 # acostada: frente y dorso (se gira el grupo para que quede horizontal)
 def tumbar(giro_z):
-    grupo.rotation_euler = (0, math.radians(90), 0)
+    # orden ZYX: primero gira sobre su propio eje (para ver el dorso) y después se acuesta
+    grupo.rotation_mode = "ZYX"
+    grupo.rotation_euler = (0, math.radians(90), math.radians(180) if giro_z else 0)
     grupo.location = (-LARGO / 2, 0, 0)
-    if giro_z:
-        grupo.rotation_euler = (math.radians(180), math.radians(90), 0)
 
 
 tumbar(False)
