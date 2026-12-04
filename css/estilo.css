@@ -1,0 +1,142 @@
+/* Washi y tinta: papel crema, sumi y sello bermellón */
+:root{
+  --papel:#f4ecda; --papel2:#ebe0c8; --hoja:#fbf6ea; --tinta:#1d1a17; --tinta2:#5c534a;
+  --linea:#c9baa0; --sello:#b5372b; --bambu:#6f7d3c; --indigo:#2f4a6b;
+  --serif:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho","Iowan Old Style",Palatino,Georgia,serif;
+  --sans:system-ui,"Segoe UI",Roboto,"Hiragino Sans","Yu Gothic",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:auto}
+body{
+  margin:0; color:var(--tinta); font:17px/1.65 var(--sans); background-color:var(--papel);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9 .06' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .36 0 0 0 0 .22 0 0 0 .10 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23f)'/%3E%3C/svg%3E");
+}
+a{color:var(--indigo)}
+h1,h2,h3,h4{font-family:var(--serif);line-height:1.25;margin:1.6em 0 .6em;font-weight:700}
+h1{font-size:clamp(1.8rem,4.5vw,2.7rem);margin-top:.4em}
+h2{font-size:1.55rem;border-bottom:2px solid var(--tinta);padding-bottom:.25em}
+h3{font-size:1.2rem}
+img,svg{max-width:100%;height:auto}
+
+.cabecera{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:1rem;padding:.5rem 1rem;
+  background:rgba(244,236,218,.96);border-bottom:2px solid var(--tinta)}
+.marca{display:flex;align-items:center;gap:.6rem;text-decoration:none;color:var(--tinta);font-family:var(--serif);font-weight:700}
+.sello{display:grid;place-items:center;width:2.4rem;height:2.4rem;background:var(--sello);color:#fff8ec;
+  border-radius:4px;font:700 .85rem/1 var(--serif);writing-mode:vertical-rl;transform:rotate(-3deg)}
+.menu{margin-left:auto;display:flex;flex-wrap:wrap;gap:.2rem}
+.menu a{text-decoration:none;color:var(--tinta);padding:.35rem .6rem;border-bottom:3px solid transparent}
+.menu a[aria-current="page"]{border-color:var(--sello)}
+.boton-menu{display:none;margin-left:auto}
+
+main{max-width:62rem;margin:0 auto;padding:1.2rem 1.1rem 5rem}
+.portada{text-align:center;padding:1.5rem 0}
+.portada .kanji{font:700 clamp(4rem,18vw,9rem)/1 var(--serif);margin:0;letter-spacing:.08em}
+.entradilla{font-size:1.15rem;color:var(--tinta2);max-width:40rem;margin-inline:auto}
+
+.tarjetas{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1rem;margin:1.5rem 0}
+.tarjeta{display:block;background:var(--hoja);border:1.5px solid var(--tinta);border-radius:3px;padding:1rem 1.1rem;
+  text-decoration:none;color:var(--tinta);box-shadow:4px 4px 0 rgba(29,26,23,.14);text-align:left}
+a.tarjeta:hover{transform:translate(-1px,-1px);box-shadow:6px 6px 0 rgba(181,55,43,.28)}
+.tarjeta h3{margin:.2em 0}
+.tarjeta .jp{font:700 2.2rem/1.1 var(--serif);color:var(--sello)}
+.tarjeta p{margin:.4em 0;color:var(--tinta2);font-size:.95rem}
+
+.barra{height:.55rem;border:1px solid var(--tinta);background:var(--hoja);border-radius:9px;overflow:hidden}
+.barra i{display:block;height:100%;background:var(--bambu);width:0}
+
+.indice{background:var(--hoja);border:1px solid var(--linea);padding:.6rem 1rem;border-radius:3px}
+.indice summary{cursor:pointer;font-family:var(--serif);font-weight:700}
+.indice ol{columns:2 15rem;margin:.6rem 0}
+.indice a{cursor:pointer;text-decoration:underline}
+.indice li.hecho a{color:var(--bambu)}
+.indice li.hecho a::after{content:" ✓"}
+
+.paso{background:var(--hoja);border:1px solid var(--linea);border-left:6px solid var(--tinta);border-radius:3px;
+  padding:.2rem 1.2rem 1rem;margin:1.6rem 0;scroll-margin-top:4.5rem}
+.paso>h2{border:0;margin-bottom:.4em}
+.paso.hecho{border-left-color:var(--bambu)}
+.hecho-casilla{display:flex;gap:.5rem;align-items:center;justify-content:flex-end;border-top:1px dashed var(--linea);padding-top:.7rem;margin-top:1rem;cursor:pointer}
+input[type=checkbox]{width:1.15rem;height:1.15rem;accent-color:var(--bambu)}
+
+figure{margin:1.2rem 0;text-align:center}
+figure svg{display:block;margin:0 auto;background:#fffdf6;border:1px solid var(--linea);border-radius:2px}
+figure img{border:1px solid var(--linea)}
+figcaption{font-size:.9rem;color:var(--tinta2);margin-top:.35rem;font-family:var(--serif)}
+.dibujo-scroll{overflow-x:auto}
+
+.aviso,.truco,.ojo{border:1.5px solid;border-radius:3px;padding:.6rem .9rem;margin:1rem 0;background:#fffaf0}
+.aviso{border-color:var(--sello)} .aviso::before{content:"危 Seguridad · ";font-weight:700;color:var(--sello)}
+.truco{border-color:var(--bambu)} .truco::before{content:"知 Truco · ";font-weight:700;color:var(--bambu)}
+.ojo{border-color:var(--indigo)} .ojo::before{content:"注 Ojo · ";font-weight:700;color:var(--indigo)}
+
+.tabla{overflow-x:auto;margin:1rem 0}
+table{border-collapse:collapse;width:100%;font-size:.93rem;background:var(--hoja)}
+th,td{border:1px solid var(--linea);padding:.4rem .55rem;text-align:left;vertical-align:top}
+th{background:var(--papel2);font-family:var(--serif)}
+
+button,.btn,select,input[type=range]{font:inherit}
+button,.btn,select{background:var(--hoja);color:var(--tinta);border:1.5px solid var(--tinta);border-radius:3px;padding:.4rem .8rem;cursor:pointer;text-decoration:none;display:inline-block}
+button.principal,.btn.principal{background:var(--tinta);color:var(--papel)}
+button[aria-pressed="true"]{background:var(--sello);border-color:var(--sello);color:#fff}
+.controles{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:.8rem 0}
+
+/* afinador */
+.afinador{text-align:center;background:var(--hoja);border:1.5px solid var(--tinta);padding:1rem;border-radius:3px}
+.afinador .nota{font:700 4.5rem/1.1 var(--serif);min-height:5rem}
+.afinador .aguja{position:relative;height:3rem;max-width:28rem;margin:.5rem auto;border-bottom:2px solid var(--tinta);
+  background:repeating-linear-gradient(90deg,var(--linea) 0 1px,transparent 1px 10%)}
+.afinador .aguja i{position:absolute;bottom:0;left:50%;width:4px;height:100%;margin-left:-2px;background:var(--sello);transition:left .1s}
+.afinador.bien .nota{color:var(--bambu)}
+
+/* digitaciones */
+.digitaciones{display:grid;grid-template-columns:repeat(auto-fill,minmax(7.2rem,1fr));gap:.6rem}
+.digi{padding:.5rem;text-align:center;background:var(--hoja);display:flex;flex-direction:column;align-items:center;gap:.2rem}
+.digi svg{width:3.2rem}
+.digi b{font:700 1.5rem var(--serif)}
+.digi small{color:var(--tinta2);line-height:1.3}
+.digi.sonando{border-color:var(--sello);box-shadow:0 0 0 3px rgba(181,55,43,.35)}
+
+/* partituras */
+.partitura{background:#fffdf6;border:1.5px solid var(--tinta);border-radius:3px;padding:.8rem;margin:1.2rem 0}
+.partitura .hoja-vertical{display:flex;flex-direction:row-reverse;gap:1.1rem;overflow-x:auto;padding:.5rem}
+.columna{display:flex;flex-direction:column;align-items:center;min-width:3.2rem;border-left:1px solid var(--linea);padding:0 .35rem}
+.signo{position:relative;font:700 1.45rem/1 var(--serif);display:grid;place-items:center;width:2.4rem;min-height:2.3rem;cursor:pointer}
+.signo.corto{min-height:1.6rem;font-size:1.15rem}
+.signo.corto::after{content:"";position:absolute;right:0;top:3px;bottom:3px;border-right:2px solid var(--tinta)}
+.signo.largo{min-height:4.2rem;align-content:start}
+.signo.largo .raya{width:2px;height:1.8rem;background:var(--tinta);margin-top:.2rem}
+.signo .octava{position:absolute;left:-.35rem;top:0;font-size:.65rem;color:var(--sello)}
+.signo .meri{position:absolute;left:-.4rem;bottom:.2rem;font-size:.65rem;color:var(--indigo)}
+.signo.sonando{background:rgba(181,55,43,.22);border-radius:3px}
+.signo.doble::before{content:"";position:absolute;right:-5px;top:3px;bottom:3px;border-right:2px solid var(--tinta)}
+.signo.peque{font-size:.95rem}
+.digi .peque{font-size:1rem}
+.digi sup{font-size:.7rem;color:var(--indigo)}
+.barra-compas{width:2.4rem;border-top:1px solid var(--linea);margin:.2rem 0}
+.respira{color:var(--sello);font-size:.8rem;height:.9rem;line-height:.9rem;align-self:flex-end}
+
+footer{border-top:2px solid var(--tinta);padding:1.5rem 1rem 2.5rem;text-align:center;color:var(--tinta2);font-size:.9rem}
+
+@media (max-width:46rem){
+  body{font-size:16px}
+  .boton-menu{display:block}
+  .menu{display:none;position:absolute;top:100%;left:0;right:0;background:var(--papel);border-bottom:2px solid var(--tinta);flex-direction:column;padding:.4rem}
+  .menu.abierto{display:flex}
+  .paso{padding-inline:.8rem}
+}
+@media print{
+  body{background:none;font-size:11pt}
+  .cabecera,footer,.indice,.hecho-casilla,.controles,.no-imprimir{display:none!important}
+  main{max-width:none;padding:0}
+  .paso,.partitura{border:0;padding:0;break-inside:auto}
+  figure,tr{break-inside:avoid}
+  .hoja-vertical{flex-wrap:wrap}
+  a{color:inherit}
+  /* plantillas 1:1: sin escalado */
+  svg.escala-real{max-width:none;border:0}
+}
+@page{margin:8mm}
+
+.render{background:radial-gradient(ellipse at center,#fffaf0,transparent 75%)}
+.render img{border:0;background:transparent}
+@media screen and (max-width:46rem){.dibujo-scroll svg:not(.escala-real){min-width:34rem}.partitura .dibujo-scroll svg{min-width:0}}
